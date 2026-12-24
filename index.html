@@ -38,6 +38,45 @@ h1{color:#f7e9d1;text-shadow:0 2px 0 #7f202b,0 5px 24px #0008}
 .sam-tag{border-color:#c64b5180;color:#f2c5bd;background:#a52d3a22}
 .garland{color:#d95b5b;text-shadow:0 2px 8px #0007}
 
+
+/* 90s Christmas special: neon, pixelranden en old-school web vibes */
+:root{--forest:#17113b;--forest2:#281b59;--cream:#fff7e9;--gold:#ffe45c;--red:#ff3d65;--ink:#17254a}
+body{background-color:#17113b;background-image:radial-gradient(circle at 15% 15%,#ff4c9a55 0 2px,transparent 3px),radial-gradient(circle at 80% 28%,#ffe45c66 0 2px,transparent 3px),linear-gradient(135deg,#17113b 0%,#30206a 48%,#101d4c 100%);background-size:46px 46px,61px 61px,auto;font-family:"Trebuchet MS",Arial,sans-serif}
+body:before{content:"✦  ★  ✧  ❄  ★  ✦  ❄  ✧";color:#ffdf5b35;letter-spacing:16px;font-size:26px}
+.wrap{max-width:780px}
+.top{margin-top:8px}
+.eyebrow{color:#ffe45c;text-shadow:2px 2px #f33b7a;letter-spacing:3px}
+h1{font-family:"Trebuchet MS",Arial,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-2px;color:#fff4a8;text-shadow:3px 3px 0 #f43d86,6px 6px 0 #21144f,0 0 22px #ffe45c88}
+.ornament{color:#ff5d9c;text-shadow:2px 2px 0 #ffe45c;letter-spacing:12px}
+.sub{color:#e8e4ff}
+.sam-tag{border:2px solid #ffe45c;border-radius:4px;background:#ff3d6530;color:#fff3a6;box-shadow:3px 3px 0 #080b2d}
+.panel{background:linear-gradient(145deg,#fff9e9,#e7f8e9);border:4px solid #ff5b91;border-radius:8px;box-shadow:7px 7px 0 #090b2c,0 0 0 3px #ffe45c; color:#17254a}
+.panel:before{height:8px;left:0;right:0;border-radius:0;background:repeating-linear-gradient(90deg,#ff3d65 0 18px,#ffe45c 18px 36px,#46d9a0 36px 54px)}
+.intro{color:#26365e;font-weight:700}
+.progress-head{color:#49377e}
+.progress{height:12px;border:2px solid #1c2454;border-radius:2px;background:#c9d6d1}
+.bar{border-radius:0;background:repeating-linear-gradient(90deg,#ff3d65 0 12px,#ffe45c 12px 24px,#42d99b 24px 36px)}
+.board{gap:4px}
+.cell{border:2px solid #b5c7c0;border-radius:3px;background:#fffef7;color:#17254a;box-shadow:2px 2px 0 #b6b9c9;font-family:"Courier New",monospace;font-weight:900}
+.cell.selected{background:#ffe45c;border-color:#f43d86;box-shadow:inset 0 0 0 2px #fff,2px 2px 0 #7b2861;transform:translate(-1px,-1px)}
+.cell.found{background:#baf3d5;border:2px solid #22a875;color:#125a4a;box-shadow:2px 2px 0 #6aa68d}
+.cell.secret{background:#ffe45c;border:2px solid #ff3d65;color:#a51d57;box-shadow:0 0 12px #ff5d9c;animation:glow 1s steps(2,end) infinite alternate}
+@keyframes glow{from{filter:saturate(1)}to{filter:saturate(1.8) brightness(1.08)}}
+.word-area{border-top:2px dashed #b6a4ce}
+.word-title{color:#6a3885}
+.word{border:2px solid #aeb8c9;border-radius:4px;background:#fffef7;color:#26365e;box-shadow:2px 2px 0 #c4b8ce;font-family:"Courier New",monospace}
+.word.done{background:#c9f3dd;border-color:#5bbd93;color:#267b61}
+.hint{color:#5d5a82;font-weight:600}
+.finish{border-top:2px dashed #b6a4ce}
+.finish .small{color:#c52e6d;text-shadow:1px 1px #ffe45c}
+.message{font-family:"Trebuchet MS",Arial,sans-serif;font-weight:900;letter-spacing:1px;color:#f12f78;text-shadow:2px 2px 0 #ffe45c,4px 4px 0 #4c2b83}
+.finish p{color:#35446c;font-weight:600}
+.restart{border:2px solid #fff4a8;border-radius:4px;background:linear-gradient(180deg,#ff6799,#e82c70);box-shadow:3px 3px 0 #64234d;color:white;font-family:"Courier New",monospace;font-weight:900;text-transform:uppercase}
+.restart:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #64234d}
+.footer{color:#e8e4ff;font-family:"Courier New",monospace;font-weight:bold;text-shadow:1px 1px #ff3d65}
+.snow{color:#ffe45c}
+@media(max-width:420px){.cell{box-shadow:1px 1px 0 #b6b9c9}.panel{box-shadow:4px 4px 0 #090b2c,0 0 0 2px #ffe45c}}
+
 </style>
 </head>
 <body>
