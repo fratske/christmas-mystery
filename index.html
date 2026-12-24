@@ -173,6 +173,25 @@ radial-gradient(ellipse at 96% 28%,#fff 0 43%,transparent 47%);
 filter:drop-shadow(0 2px 1px #b8d5ca);border-radius:50% 50% 35% 35%}
 @media(prefers-reduced-motion:reduce){.snowflake{animation:none;display:none}}
 
+
+/* Korte kerstraadsel-opdracht vóór de woordzoeker */
+[hidden]{display:none!important}
+.prelude{margin-bottom:20px;text-align:center;padding:clamp(22px,5vw,34px);border-color:#efd9d5}
+.riddle-kicker{font:800 11px/1.4 Arial,sans-serif;letter-spacing:2px;color:#b73542}
+.prelude h2{font:700 clamp(25px,6vw,34px)/1.15 'Mountains of Christmas',Georgia,serif;color:#24563d;margin:12px 0}
+.riddle-copy{font:15px/1.7 'Nunito',Arial,sans-serif;color:#526b58;margin:0 auto;max-width:470px}
+.riddle-icon{font-size:48px;margin:12px 0 2px;filter:drop-shadow(0 3px 0 #d9e7dc)}
+.riddle-question{font:800 17px 'Nunito',Arial,sans-serif;color:#b73542;margin:4px 0 14px}
+.riddle-form{display:flex;gap:9px;justify-content:center;max-width:430px;margin:0 auto;flex-wrap:wrap}
+.riddle-form input{flex:1 1 160px;min-width:0;border:2px solid #d7dfd3;border-radius:12px;padding:13px 14px;font:700 15px 'Nunito',Arial,sans-serif;color:#244a37;background:#fffefa;text-align:center;outline:none}
+.riddle-form input:focus{border-color:#2c8a5d;box-shadow:0 0 0 3px #2c8a5d22}
+.riddle-form button{flex:1 1 190px;border:0;border-radius:12px;padding:13px 16px;background:#c43c46;color:#fff;font:800 13px 'Nunito',Arial,sans-serif;cursor:pointer;box-shadow:0 3px 0 #8e2933}
+.riddle-form button:active{transform:translateY(2px);box-shadow:0 1px 0 #8e2933}
+.riddle-feedback{font:12px/1.5 'Nunito',Arial,sans-serif;color:#728473;margin:13px 0 0}
+.riddle-feedback.error{color:#b73542;font-weight:800}
+.riddle-feedback.success{color:#28764e;font-weight:800}
+@media(max-width:420px){.riddle-form{flex-direction:column}.riddle-form button{flex-basis:auto}}
+
 </style>
 </head>
 <body>
@@ -188,7 +207,19 @@ filter:drop-shadow(0 2px 1px #b8d5ca);border-radius:50% 50% 35% 35%}
 <div class="ornament">✧ ❄ ✧</div>
 <p class="sub">Tussen alle kerstletters zit een geheime boodschap verstopt.<br>Vind de woorden en ontdek wat er overblijft…</p>
 </header>
-<section class="panel">
+<section class="panel prelude" id="christmas-riddle">
+  <div class="riddle-kicker">🎄 OPDRACHT 1 · KRAAK DE KERSTCODE</div>
+  <h2>Voor je mag beginnen…</h2>
+  <p class="riddle-copy">Ik hang soms aan een deur, soms in een kerstboom.<br>Als je me beweegt, laat ik van me horen met een vrolijk <em>klingeling!</em></p>
+  <div class="riddle-icon" aria-hidden="true">🔔</div>
+  <p class="riddle-question">Wat ben ik?</p>
+  <form id="riddle-form" class="riddle-form">
+    <input id="riddle-answer" type="text" placeholder="Typ je antwoord…" autocomplete="off" autocapitalize="characters" aria-label="Antwoord op het kerst raadsel">
+    <button type="submit">Ontgrendel de woordzoeker</button>
+  </form>
+  <p class="riddle-feedback" id="riddle-feedback" aria-live="polite">Kleine tip: denk aan iets dat rinkelt. 😉</p>
+</section>
+<section class="panel" id="word-search" hidden>
 <p class="intro">Zoek de kerstwoorden in het rooster. Ze kunnen horizontaal, verticaal of diagonaal staan — ook achterstevoren.</p>
 <div class="progress-head"><span>Kerstwoorden gevonden</span><span id="count">0 / 8</span></div>
 <div class="progress"><div class="bar" id="bar"></div></div>
@@ -249,6 +280,21 @@ function check(p){const seq=p.map(i=>letters[i]).join('');let match=null;for(con
 function update(){document.getElementById('count').textContent=found.size+' / 8';document.getElementById('bar').style.width=(found.size/8*100)+'%';wordsEl.querySelectorAll('.word').forEach(el=>{el.classList.toggle('done',found.has(el.textContent))});if(found.size===8){secretCells.forEach(([r,c])=>board.children[key(r,c)].classList.add('secret'));document.getElementById('finish').classList.add('show');}}
 document.getElementById('restart').addEventListener('click',()=>{found.clear();tapStart=null;document.getElementById('finish').classList.remove('show');render()});
 render();
+document.getElementById('riddle-form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const answer=document.getElementById('riddle-answer').value.trim().toLocaleUpperCase('nl-BE').replace(/[^A-Z]/g,'');
+ const feedback=document.getElementById('riddle-feedback');
+ if(answer==='BEL'){
+  feedback.textContent='Goed geraden, Sam! De kerstcode is gekraakt. 🎉';
+  feedback.className='riddle-feedback success';
+  document.getElementById('christmas-riddle').hidden=true;
+  document.getElementById('word-search').hidden=false;
+ }else{
+  feedback.textContent='Bijna… probeer nog eens! Denk aan iets dat klingelt. 🔔';
+  feedback.className='riddle-feedback error';
+  document.getElementById('riddle-answer').focus();
+ }
+});
 (function makeSnow(){
  const layer=document.getElementById('snowfall');
  if(!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
