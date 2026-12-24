@@ -192,6 +192,31 @@ filter:drop-shadow(0 2px 1px #b8d5ca);border-radius:50% 50% 35% 35%}
 .riddle-feedback.success{color:#28764e;font-weight:800}
 @media(max-width:420px){.riddle-form{flex-direction:column}.riddle-form button{flex-basis:auto}}
 
+
+[hidden]{display:none!important}
+.vault-panel{margin-top:20px;text-align:center;overflow:hidden}.vault-kicker{font:800 11px Arial,sans-serif;letter-spacing:2px;color:#b73542}
+.vault-panel h2{font:700 clamp(27px,6vw,36px)/1.1 'Mountains of Christmas',Georgia,serif;color:#24563d;margin:12px 0}
+.vault-copy{max-width:440px;margin:0 auto 15px;font:14px/1.6 'Nunito',Arial,sans-serif;color:#526b58}
+.vault-art{width:min(270px,78vw);height:245px;margin:18px auto 22px;position:relative;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 10px 8px #18372a33)}
+.vault-topper{position:absolute;top:0;left:0;right:0;color:#fff;font-size:19px;letter-spacing:14px;text-shadow:0 1px 3px #8aa99a}
+.vault-door{width:218px;height:205px;border-radius:26px;background:linear-gradient(145deg,#e85a5e,#a91f32 65%,#7d1829);border:7px solid #6f1c2a;box-shadow:inset 0 0 0 3px #f28a82,inset 0 0 18px #681321,0 7px 0 #551723;display:grid;place-items:center;position:relative;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .8s}
+.vault-rim{width:166px;height:166px;border-radius:50%;background:linear-gradient(145deg,#fff,#d7e2d9 35%,#718c7d 75%,#f7f4e9);padding:9px;box-shadow:0 3px 8px #4e0f1b99}
+.vault-face{height:100%;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ed6a69,#b52c3b 60%,#7b1728);border:4px solid #f5d9d3;position:relative;display:grid;place-items:center;box-shadow:inset 0 0 0 3px #7f1d2b}
+.vault-holly{position:absolute;top:8px;left:0;right:0;font-size:24px}.vault-dial{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#b9c9bf);border:5px solid #718a7a;color:#9d2936;font-size:25px;box-shadow:0 3px 5px #591521}
+.vault-handle{position:absolute;right:-20px;top:50%;width:29px;height:29px;border:6px solid #dfe8df;border-radius:50%;background:#738d7e;box-shadow:0 2px 4px #541522}
+.vault-label{position:absolute;bottom:15px;color:#fff1e9;font:800 8px Arial,sans-serif;letter-spacing:1.6px}
+.vault-feet{position:absolute;bottom:7px;left:38px;right:38px;display:flex;justify-content:space-between;z-index:-1}.vault-feet i{width:28px;height:17px;border-radius:0 0 8px 8px;background:#75202c}
+.vault-art.open .vault-door{transform:perspective(600px) rotateY(-72deg) translateX(-12px);filter:brightness(1.15)}
+.vault-art.shake{animation:vault-shake .42s ease}@keyframes vault-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.vault-clue{max-width:420px;margin:0 auto 17px;padding:13px 15px;border:1px dashed #d4b8a9;border-radius:13px;background:#fffdf7;color:#526b58;font:13px/1.6 'Nunito',Arial,sans-serif}.vault-clue strong{color:#b73542}
+.vault-form{display:grid;justify-items:center;gap:10px}.vault-form label{font:800 12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#315b43}
+.vault-form input{width:190px;border:2px solid #d7dfd3;border-radius:13px;padding:12px;font:900 28px 'Nunito',Arial,sans-serif;letter-spacing:12px;text-align:center;color:#a52d3a;background:#fffefa;outline:none}
+.vault-form input:focus{border-color:#b73542;box-shadow:0 0 0 3px #b7354222}
+.vault-feedback{min-height:20px;font:12px 'Nunito',Arial,sans-serif;color:#788878;margin:12px 0}.vault-feedback.error{color:#b73542;font-weight:900}.vault-feedback.success{color:#28764e;font-weight:900}
+.vault-reveal{margin:18px auto 0;padding:20px 10px;border-top:1px dashed #d6c5b8}.reveal-confetti{font-size:23px;letter-spacing:5px}.reveal-title{font:700 29px 'Mountains of Christmas',Georgia,serif;color:#28764e;margin:10px}
+.reveal-message{font:900 clamp(24px,6vw,36px) 'Nunito',Arial,sans-serif;color:#b52f3b;letter-spacing:1px;text-shadow:0 2px #f3d9d9}.vault-reveal p{font:14px 'Nunito',Arial,sans-serif;color:#526b58}
+@media(max-width:420px){.vault-art{height:220px}.vault-door{transform:scale(.9)}.vault-art.open .vault-door{transform:perspective(600px) rotateY(-72deg) translateX(-12px) scale(.9)}}
+
 </style>
 </head>
 <body>
@@ -226,10 +251,20 @@ filter:drop-shadow(0 2px 1px #b8d5ca);border-radius:50% 50% 35% 35%}
 <p class="hint">Tip: sleep over de letters om een woord te selecteren. Op je gsm kun je ook op de eerste en laatste letter tikken.</p>
 <div class="finish" id="finish">
 <div class="small">Goed gedaan, Sam! Alle kerstwoorden gevonden</div>
-<div class="message">KIJK IN MAILBOX</div>
-<p>Goed gedaan, Sam! Er wacht nog een klein kerstverrassingetje op je. ❤️🎁</p>
+<div class="message">Alle kerstwoorden gevonden!</div>
+<p>Je hebt de geheime letters ontdekt. Maar je verrassing zit nog achter slot en grendel…</p>
+<button class="restart" id="to-vault">Ontdek de kerstkluis 🔐</button>
 <button class="restart" id="restart">Speel opnieuw</button>
 </div>
+</section>
+<section class="panel vault-panel" id="christmas-vault" hidden>
+<div class="vault-kicker">🎄 OPDRACHT 3 · DE KERSTKLUIS</div><h2>De verrassing zit op slot…</h2>
+<p class="vault-copy">De sleutel voor deze kluis heb je eigenlijk al gevonden bij je allereerste opdracht. Kun jij de code kraken?</p>
+<div class="vault-art" id="vault-art"><div class="vault-topper">❄ ✦ ❄</div><div class="vault-door"><div class="vault-rim"><div class="vault-face"><div class="vault-holly">🌿</div><div class="vault-dial">✳</div><div class="vault-handle"></div><div class="vault-label">SANTA’S SECRET</div></div></div></div><div class="vault-feet"><i></i><i></i></div></div>
+<div class="vault-clue"><strong>🔎 De codehint</strong><br>Neem het antwoord van je eerste raadsel. Zet elke letter om naar zijn plaats in het alfabet.</div>
+<form class="vault-form" id="vault-form"><label for="vault-code">Vul de 4-cijferige code in</label><input id="vault-code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" aria-label="Viercijferige kluiscode"><button class="restart" type="submit">Open de kluis 🎁</button></form>
+<p class="vault-feedback" id="vault-feedback" aria-live="polite">Neem rustig de tijd, Sam. ❤️</p>
+<div class="vault-reveal" id="vault-reveal" hidden><div class="reveal-confetti">🎄 ✨ ❄️ 🎁 ✨ 🎄</div><div class="reveal-title">De kluis is open!</div><div class="reveal-message">KIJK IN JE MAILBOX ❤️</div><p>Je kerstverrassing wacht op je…</p></div>
 </section>
 <div class="footer"><span class="snow">✦</span> MADE WITH A LITTLE CHRISTMAS MAGIC <span class="snow">✦</span></div>
 </main>
@@ -291,6 +326,24 @@ document.getElementById('riddle-form').addEventListener('submit',e=>{
   feedback.textContent='Bijna… probeer nog eens! Denk aan iets dat klingelt. 🔔';
   feedback.className='riddle-feedback error';
   document.getElementById('riddle-answer').focus();
+ }
+});
+document.getElementById('to-vault').addEventListener('click',()=>{
+ document.getElementById('word-search').hidden=true;
+ document.getElementById('christmas-vault').hidden=false;
+ document.getElementById('christmas-vault').scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('vault-form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const input=document.getElementById('vault-code'),feedback=document.getElementById('vault-feedback'),art=document.getElementById('vault-art');
+ if(input.value.trim()==='2512'){
+  feedback.textContent='Code correct! De kerstkluis gaat open…';feedback.className='vault-feedback success';
+  art.classList.remove('shake');art.classList.add('open');document.getElementById('vault-reveal').hidden=false;
+  input.disabled=true;e.currentTarget.querySelector('button').disabled=true;
+  setTimeout(()=>document.getElementById('vault-reveal').scrollIntoView({behavior:'smooth',block:'center'}),700);
+ }else{
+  feedback.textContent='Oeps, deze code werkt niet. Kijk nog eens goed naar je eerste antwoord! 🎅';feedback.className='vault-feedback error';
+  art.classList.remove('shake');void art.offsetWidth;art.classList.add('shake');input.value='';input.focus();
  }
 });
 (function makeSnow(){
