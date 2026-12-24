@@ -143,13 +143,29 @@ h1{font-size:clamp(48px,10vw,76px);font-weight:700;letter-spacing:0;line-height:
 .icon-garland span:nth-child(even){background:#2c8a5d;color:#fff}
 .sam-tag{border-color:#ffffff80;color:#fff7ee;background:#ffffff12}
 
+
+/* Candy-cookie Merry Christmas heading, inspired by the supplied reference */
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap');
+.holiday-title{display:flex;flex-direction:column;align-items:center;gap:0;margin:13px auto 8px;line-height:.83;font-family:'Mountains of Christmas',Georgia,serif;font-weight:700;letter-spacing:0;text-transform:uppercase;text-shadow:none}
+.holiday-title .title-line{display:flex;justify-content:center;white-space:nowrap;gap:clamp(0px,.45vw,4px)}
+.holiday-title .title-line span{display:inline-block;font-size:clamp(44px,9vw,76px);line-height:1;color:#fff4d8;-webkit-text-stroke:1.5px #fff4d8;paint-order:stroke fill;filter:drop-shadow(0 3px 0 #7e2929) drop-shadow(0 5px 0 #102c22);transform:rotate(-2deg)}
+.holiday-title .title-line span:nth-child(even){transform:rotate(2deg) translateY(-2px)}
+.holiday-title .merry span:nth-child(3n+1),.holiday-title .christmas span:nth-child(3n+1){color:#e84a45;-webkit-text-stroke:1.5px #fff2d6}
+.holiday-title .merry span:nth-child(3n+2),.holiday-title .christmas span:nth-child(3n+2){color:#168b58;-webkit-text-stroke:1.5px #fff2d6}
+.holiday-title .merry span:nth-child(3n),.holiday-title .christmas span:nth-child(3n){color:#f05b38;-webkit-text-stroke:1.5px #fff2d6}
+.holiday-title .title-line span:after{content:"";position:absolute}
+@media(max-width:420px){.holiday-title{gap:2px}.holiday-title .title-line span{font-size:clamp(35px,10.2vw,47px);-webkit-text-stroke:1px #fff2d6;filter:drop-shadow(0 2px 0 #7e2929) drop-shadow(0 3px 0 #102c22)}}
+
 </style>
 </head>
 <body>
 <main class="wrap">
 <header class="top">
 <div class="eyebrow">Een klein kerstgeheim</div>
-<h1>Christmas Mystery</h1>
+<h1 class="holiday-title" aria-label="Merry Christmas">
+  <span class="title-line merry"><span>M</span><span>E</span><span>R</span><span>R</span><span>Y</span></span>
+  <span class="title-line christmas"><span>C</span><span>H</span><span>R</span><span>I</span><span>S</span><span>T</span><span>M</span><span>A</span><span>S</span></span>
+</h1>
 <div class="icon-garland" aria-hidden="true"><span>⛄</span><span>❄️</span><span>🎁</span><span>🔔</span><span>🦌</span><span>🎄</span><span>🍬</span><span>⭐</span></div>
 <div class="ornament">✧ ❄ ✧</div>
 <p class="sub">Tussen alle kerstletters zit een geheime boodschap verstopt.<br>Vind de woorden en ontdek wat er overblijft…</p>
