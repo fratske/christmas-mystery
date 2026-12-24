@@ -114,6 +114,20 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;text-transform:no
 .snow{color:#f5cf68}
 @media(max-width:420px){.cell{border-radius:8px}.panel{box-shadow:0 10px 28px #061d1655}}
 
+
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+/* Funky kerstlettertype en vrolijke kersticoontjes */
+body{font-family:'Nunito',Arial,sans-serif}
+h1,.message{font-family:'Mountains of Christmas',Georgia,serif}
+h1{font-size:clamp(48px,10vw,76px);font-weight:700;letter-spacing:0;line-height:.98;text-shadow:0 3px 0 #9c2e38,0 5px 16px #071f18aa}
+.eyebrow,.intro,.progress-head,.word-title,.hint,.finish p,.restart,.footer{font-family:'Nunito',Arial,sans-serif}
+.icon-garland{display:flex;justify-content:center;align-items:center;gap:clamp(9px,2.4vw,19px);flex-wrap:wrap;margin:15px auto 4px;max-width:560px}
+.icon-garland span{width:clamp(34px,7vw,46px);height:clamp(34px,7vw,46px);display:grid;place-items:center;border-radius:13px;background:#c43c46;border:1px solid #f5d9b2;box-shadow:0 3px 0 #8e2933;font-size:clamp(19px,4vw,25px);line-height:1;transform:rotate(-3deg)}
+.icon-garland span:nth-child(even){transform:rotate(3deg) translateY(3px);background:#f1c65e}
+.icon-garland span:nth-child(even){color:#fff}
+.ornament{margin:13px 0 15px}
+@media(max-width:420px){.icon-garland{gap:7px;margin-top:12px}.icon-garland span{border-radius:10px}}
+
 </style>
 </head>
 <body>
@@ -121,6 +135,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;text-transform:no
 <header class="top">
 <div class="eyebrow">Een klein kerstgeheim</div>
 <h1>Christmas Mystery</h1>
+<div class="icon-garland" aria-hidden="true"><span>⛄</span><span>❄️</span><span>🎁</span><span>🔔</span><span>🦌</span><span>🎄</span><span>🍬</span><span>⭐</span></div>
 <div class="ornament">✧ ❄ ✧</div>
 <p class="sub">Tussen alle kerstletters zit een geheime boodschap verstopt.<br>Vind de woorden en ontdek wat er overblijft…</p>
 </header>
