@@ -156,9 +156,27 @@ h1{font-size:clamp(48px,10vw,76px);font-weight:700;letter-spacing:0;line-height:
 .holiday-title .title-line span:after{content:"";position:absolute}
 @media(max-width:420px){.holiday-title{gap:2px}.holiday-title .title-line span{font-size:clamp(35px,10.2vw,47px);-webkit-text-stroke:1px #fff2d6;filter:drop-shadow(0 2px 0 #7e2929) drop-shadow(0 3px 0 #102c22)}}
 
+
+/* Zachte vallende sneeuw met een laagje op de bovenrand van de puzzelkaart */
+.snowfall{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.snowflake{position:absolute;top:-28px;left:var(--x);font-size:var(--size);color:#fff;opacity:0;text-shadow:0 1px 5px #dff7ff99;animation:snow-drift var(--duration) linear var(--delay) infinite}
+@keyframes snow-drift{0%{transform:translate3d(0,-25px,0) rotate(0deg);opacity:0}8%{opacity:.9}85%{opacity:.85}100%{transform:translate3d(var(--drift),110vh,0) rotate(220deg);opacity:0}}
+.panel{position:relative;overflow:visible}
+.panel:after{content:"";position:absolute;z-index:2;pointer-events:none;left:-2px;right:-2px;top:-5px;height:13px;background:
+radial-gradient(ellipse at 5% 30%,#fff 0 42%,transparent 45%),
+radial-gradient(ellipse at 17% 5%,#fff 0 38%,transparent 42%),
+radial-gradient(ellipse at 31% 35%,#fff 0 45%,transparent 49%),
+radial-gradient(ellipse at 48% 0%,#fff 0 40%,transparent 44%),
+radial-gradient(ellipse at 64% 30%,#fff 0 44%,transparent 48%),
+radial-gradient(ellipse at 81% 8%,#fff 0 40%,transparent 44%),
+radial-gradient(ellipse at 96% 28%,#fff 0 43%,transparent 47%);
+filter:drop-shadow(0 2px 1px #b8d5ca);border-radius:50% 50% 35% 35%}
+@media(prefers-reduced-motion:reduce){.snowflake{animation:none;display:none}}
+
 </style>
 </head>
 <body>
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
 <main class="wrap">
 <header class="top">
 <div class="eyebrow">Een klein kerstgeheim</div>
@@ -231,5 +249,21 @@ function check(p){const seq=p.map(i=>letters[i]).join('');let match=null;for(con
 function update(){document.getElementById('count').textContent=found.size+' / 8';document.getElementById('bar').style.width=(found.size/8*100)+'%';wordsEl.querySelectorAll('.word').forEach(el=>{el.classList.toggle('done',found.has(el.textContent))});if(found.size===8){secretCells.forEach(([r,c])=>board.children[key(r,c)].classList.add('secret'));document.getElementById('finish').classList.add('show');}}
 document.getElementById('restart').addEventListener('click',()=>{found.clear();tapStart=null;document.getElementById('finish').classList.remove('show');render()});
 render();
+(function makeSnow(){
+ const layer=document.getElementById('snowfall');
+ if(!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const flakes=['❄','❅','❆','✻','•'];
+ for(let i=0;i<34;i++){
+  const flake=document.createElement('span');
+  flake.className='snowflake';
+  flake.textContent=flakes[Math.floor(Math.random()*flakes.length)];
+  flake.style.setProperty('--x',(Math.random()*100)+'vw');
+  flake.style.setProperty('--size',(7+Math.random()*13)+'px');
+  flake.style.setProperty('--duration',(10+Math.random()*13)+'s');
+  flake.style.setProperty('--delay',(-Math.random()*22)+'s');
+  flake.style.setProperty('--drift',(-35+Math.random()*70)+'px');
+  layer.appendChild(flake);
+ }
+})();
 </script>
 </body></html>
