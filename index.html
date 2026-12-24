@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a22">
+<title>Christmas Mystery 🎄</title>
+<style>
+:root{--forest:#102a22;--forest2:#173b2e;--cream:#f8f2e7;--gold:#e4bd70;--red:#a83d3d;--ink:#21352b;--muted:#758477}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#315744 0,#173b2e 42%,#0d211b 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;padding:24px 14px 48px;overflow-x:hidden}
+body:before{content:"✦  ❄  ✧      ❄        ✦       ❄";position:fixed;inset:0 0 auto;text-align:center;letter-spacing:24px;color:#ffffff17;font-size:30px;pointer-events:none;white-space:nowrap}
+.wrap{max-width:760px;margin:auto;position:relative}.top{text-align:center;margin:10px 0 24px}.eyebrow{font:700 11px/1.4 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(38px,8vw,64px);font-weight:normal;line-height:1;margin:13px 0 10px;text-shadow:0 3px 22px #0005}.sub{color:#d7e0d4;font:15px/1.6 Arial,sans-serif;max-width:500px;margin:auto}.ornament{color:var(--gold);font-size:18px;letter-spacing:9px;margin:17px 0}
+.panel{background:linear-gradient(145deg,#fffaf0 0%,#f0e7d6 100%);color:var(--ink);border:1px solid #e6d3ac;border-radius:22px;padding:clamp(16px,4vw,28px);box-shadow:0 20px 70px #0004}
+.intro{text-align:center;font:14px/1.6 Arial,sans-serif;color:#506253;margin:0 0 18px}.progress-head{display:flex;justify-content:space-between;align-items:center;font:700 11px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#627365;margin-bottom:8px}.progress{height:7px;background:#d9dfd4;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#a83d3d,#d5a74e);transition:width .3s;border-radius:99px}
+.board-wrap{margin:22px auto 18px;max-width:520px}.board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;touch-action:none;user-select:none}.cell{aspect-ratio:1;border:1px solid #d6d4c7;background:#fffdf8;border-radius:9px;display:grid;place-items:center;font:700 clamp(15px,3.8vw,23px) Arial,sans-serif;color:#244333;cursor:pointer;transition:background .12s,border .12s,transform .12s;padding:0}.cell:focus-visible{outline:3px solid #b98c42;outline-offset:2px}.cell.selected{background:#e8c879;border-color:#b78a3e;transform:scale(.96)}.cell.found{background:#dce8d9;border-color:#a8c0a5;color:#2d5a3d}.cell.secret{background:#f4dfad;border:2px solid #b98c42;color:#8a4c26;animation:glow 1.8s infinite alternate}.cell.secret:nth-child(odd){animation-delay:.4s}
+@keyframes glow{from{box-shadow:0 0 0 #d9ad54}to{box-shadow:0 0 13px #d9ad54}}
+.word-area{border-top:1px solid #dfd6c5;padding-top:18px}.word-title{font:700 11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#718071;text-align:center;margin-bottom:13px}.words{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.word{font:700 12px Arial,sans-serif;letter-spacing:1px;border:1px solid #d7d4c8;border-radius:99px;padding:8px 12px;color:#385341;background:#fffdf8}.word.done{color:#718b72;text-decoration:line-through;background:#e6eee2;border-color:#c5d5c1}
+.hint{text-align:center;color:#6b796b;font:12px/1.5 Arial,sans-serif;margin:17px 0 0}.finish{display:none;text-align:center;margin-top:22px;padding:20px 12px 8px;border-top:1px solid #dfd6c5}.finish.show{display:block}.finish .small{font:700 10px Arial,sans-serif;letter-spacing:3px;color:#9a7540;text-transform:uppercase}.message{font-size:clamp(28px,7vw,42px);letter-spacing:4px;color:#8d3e32;margin:10px 0 8px;font-weight:bold}.finish p{font:14px/1.6 Arial,sans-serif;color:#526455;margin:0}.restart{margin-top:20px;border:0;border-radius:99px;padding:11px 20px;background:var(--forest2);color:white;font:700 12px Arial,sans-serif;letter-spacing:1px;cursor:pointer}
+.footer{text-align:center;color:#b9cbb9a8;font:11px Arial,sans-serif;letter-spacing:2px;margin:20px 0 0}.snow{color:var(--gold)}
+@media(max-width:420px){body{padding:18px 9px 36px}.board{gap:3px}.cell{border-radius:7px}.panel{padding:15px 11px}.word{padding:7px 9px;font-size:11px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+<div class="eyebrow">Een klein kerstgeheim</div>
+<h1>Christmas Mystery</h1>
+<div class="ornament">✧ ❄ ✧</div>
+<p class="sub">Tussen alle kerstletters zit een geheime boodschap verstopt.<br>Vind de woorden en ontdek wat er overblijft…</p>
+</header>
+<section class="panel">
+<p class="intro">Zoek de kerstwoorden in het rooster. Ze kunnen horizontaal, verticaal of diagonaal staan — ook achterstevoren.</p>
+<div class="progress-head"><span>Kerstwoorden gevonden</span><span id="count">0 / 8</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="board-wrap"><div class="board" id="board" role="group" aria-label="Kerstwoordzoeker"></div></div>
+<div class="word-area"><div class="word-title">Zoek deze woorden</div><div class="words" id="words"></div></div>
+<p class="hint">Tip: sleep over de letters om een woord te selecteren. Op je gsm kun je ook op de eerste en laatste letter tikken.</p>
+<div class="finish" id="finish">
+<div class="small">Je hebt alle kerstwoorden gevonden</div>
+<div class="message">KIJK IN MAILBOX</div>
+<p>Er wacht nog een klein kerstverrassingetje op je. ❤️</p>
+<button class="restart" id="restart">Speel opnieuw</button>
+</div>
+</section>
+<div class="footer"><span class="snow">✦</span> MADE WITH A LITTLE CHRISTMAS MAGIC <span class="snow">✦</span></div>
+</main>
+<script>
+const letters=[
+"K K K E E L S",
+"E E V I T J W",
+"R R R C S R U",
+"S S E A R E E",
+"T T D D E I E",
+"M B E E K D N",
+"A O K A I N S",
+"N O N U M E A",
+"I M L B O R X"
+].join(" ").split(/\s+/);
+const wordData={
+"KERSTBOOM":[[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,1],[8,1]],
+"KERSTMAN":[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[7,0]],
+"RENDIER":[[8,5],[7,5],[6,5],[5,5],[4,5],[3,5],[2,5]],
+"SNEEUW":[[6,6],[5,6],[4,6],[3,6],[2,6],[1,6]],
+"CADEAU":[[2,3],[3,3],[4,3],[5,3],[6,3],[7,3]],
+"VREDE":[[1,2],[2,2],[3,2],[4,2],[5,2]],
+"KERST":[[5,4],[4,4],[3,4],[2,4],[1,4]],
+"SLEE":[[0,6],[0,5],[0,4],[0,3]]
+};
+const secretCells=[[0,2],[1,3],[1,5],[6,2],[6,4],[7,2],[7,4],[7,6],[8,0],[8,2],[8,3],[8,4],[8,6]];
+const board=document.getElementById('board'),wordsEl=document.getElementById('words');
+const found=new Set();let start=null,dragging=false,selected=[],tapStart=null;
+const key=(r,c)=>r*7+c;
+const wordCells={};
+Object.entries(wordData).forEach(([w,coords])=>wordCells[w]=coords.map(([r,c])=>key(r,c)));
+function render(){
+ board.innerHTML='';letters.forEach((letter,i)=>{const b=document.createElement('button');b.className='cell';b.type='button';b.textContent=letter;b.dataset.i=i;b.setAttribute('aria-label',letter);b.addEventListener('pointerdown',onDown);b.addEventListener('pointerenter',onEnter);b.addEventListener('pointerup',onUp);b.addEventListener('click',onTap);board.appendChild(b)});
+ wordsEl.innerHTML='';Object.keys(wordData).forEach(w=>{const s=document.createElement('span');s.className='word'+(found.has(w)?' done':'');s.textContent=w;wordsEl.appendChild(s)});update();
+}
+function coords(i){return [Math.floor(i/7),i%7]}
+function path(a,b){const [r1,c1]=coords(a),[r2,c2]=coords(b),dr=r2-r1,dc=c2-c1;if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc)))return null;const n=Math.max(Math.abs(dr),Math.abs(dc));if(n===0)return[a];const sr=Math.sign(dr),sc=Math.sign(dc),out=[];for(let j=0;j<=n;j++)out.push(key(r1+sr*j,c1+sc*j));return out}
+function clearSelection(){document.querySelectorAll('.cell.selected').forEach(x=>x.classList.remove('selected'));selected=[]}
+function showSelection(p){clearSelection();selected=p||[];selected.forEach(i=>board.children[i].classList.add('selected'))}
+function onDown(e){if(e.button!==undefined&&e.button!==0)return;const i=+e.currentTarget.dataset.i;start=i;dragging=true;try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}showSelection([i])}
+function onEnter(e){if(!dragging||start===null)return;const p=path(start,+e.currentTarget.dataset.i);if(p)showSelection(p)}
+function onUp(e){if(!dragging)return;dragging=false;const p=path(start,+e.currentTarget.dataset.i);if(p)check(p);else clearSelection();start=null}
+function onTap(e){if(dragging)return;const i=+e.currentTarget.dataset.i;if(tapStart===null){tapStart=i;showSelection([i]);return}const p=path(tapStart,i);tapStart=null;if(p)check(p);else showSelection([i])}
+function check(p){const seq=p.map(i=>letters[i]).join('');let match=null;for(const [w,cells] of Object.entries(wordCells)){if(found.has(w))continue;if(seq===w||seq===w.split('').reverse().join('')){if(p.length===cells.length)match=w;}}if(match){found.add(match);const cells=wordCells[match];cells.forEach(i=>board.children[i].classList.add('found'));}clearSelection();tapStart=null;update()}
+function update(){document.getElementById('count').textContent=found.size+' / 8';document.getElementById('bar').style.width=(found.size/8*100)+'%';wordsEl.querySelectorAll('.word').forEach(el=>{el.classList.toggle('done',found.has(el.textContent))});if(found.size===8){secretCells.forEach(([r,c])=>board.children[key(r,c)].classList.add('secret'));document.getElementById('finish').classList.add('show');}}
+document.getElementById('restart').addEventListener('click',()=>{found.clear();tapStart=null;document.getElementById('finish').classList.remove('show');render()});
+render();
+</script>
+</body></html>
