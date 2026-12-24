@@ -217,6 +217,19 @@ filter:drop-shadow(0 2px 1px #b8d5ca);border-radius:50% 50% 35% 35%}
 .reveal-message{font:900 clamp(24px,6vw,36px) 'Nunito',Arial,sans-serif;color:#b52f3b;letter-spacing:1px;text-shadow:0 2px #f3d9d9}.vault-reveal p{font:14px 'Nunito',Arial,sans-serif;color:#526b58}
 @media(max-width:420px){.vault-art{height:220px}.vault-door{transform:scale(.9)}.vault-art.open .vault-door{transform:perspective(600px) rotateY(-72deg) translateX(-12px) scale(.9)}}
 
+
+/* Laatste ronde: cryptogram en een kluisdeur die echt openzwaait */
+.cipher-text{display:inline-block;margin:9px 0 2px;padding:10px 14px;border-radius:10px;background:#f7e9dc;color:#a52d3a;font:900 clamp(19px,5vw,25px) 'Courier New',monospace;letter-spacing:3px}
+#finish{padding-bottom:0}
+.vault-art{perspective:1000px;filter:drop-shadow(0 12px 10px #18372a44)}
+.vault-art:before{content:"";position:absolute;inset:23px 20px 10px;border-radius:25px;background:linear-gradient(145deg,#551522,#250b13 70%);border:8px solid #6f1c2a;box-shadow:inset 0 0 0 3px #a94a4b,inset 0 0 24px #000;z-index:0}
+.vault-door{position:absolute;z-index:2;left:26px;top:20px;width:218px;height:205px;transform-origin:left center;backface-visibility:visible;transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.2,.72,.16,1),filter 1.2s}
+.vault-door:after{content:"";position:absolute;inset:8px;border:2px solid #f5b0a5;border-radius:18px;pointer-events:none}
+.vault-art.open .vault-door{transform:perspective(900px) rotateY(-112deg);filter:brightness(.88) saturate(.8)}
+.vault-art.open .vault-handle{box-shadow:0 0 0 3px #fff8,0 3px 4px #541522}
+.vault-art.open:after{content:"✨";position:absolute;z-index:3;inset:45% 0 auto;font-size:30px;animation:safe-sparkle .7s ease-out both}
+@keyframes safe-sparkle{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1.2)}}
+@media(max-width:420px){.vault-door{left:26px;top:15px}.vault-art.open .vault-door{transform:perspective(900px) rotateY(-112deg)}}
 </style>
 </head>
 <body>
@@ -250,10 +263,9 @@ filter:drop-shadow(0 2px 1px #b8d5ca);border-radius:50% 50% 35% 35%}
 <div class="word-area"><div class="word-title">Zoek deze woorden</div><div class="words" id="words"></div></div>
 <p class="hint">Tip: sleep over de letters om een woord te selecteren. Op je gsm kun je ook op de eerste en laatste letter tikken.</p>
 <div class="finish" id="finish">
-<div class="small">Goed gedaan, Sam! Alle kerstwoorden gevonden</div>
+<div class="small">Goed gedaan, Sam!</div>
 <div class="message">Alle kerstwoorden gevonden!</div>
-<p>Je hebt de geheime letters ontdekt. Maar je verrassing zit nog achter slot en grendel…</p>
-<button class="restart" id="to-vault">Ontdek de kerstkluis 🔐</button>
+<p>Op naar de laatste uitdaging… 🔐</p>
 <button class="restart" id="restart">Speel opnieuw</button>
 </div>
 </section>
@@ -261,7 +273,7 @@ filter:drop-shadow(0 2px 1px #b8d5ca);border-radius:50% 50% 35% 35%}
 <div class="vault-kicker">🎄 OPDRACHT 3 · DE KERSTKLUIS</div><h2>De verrassing zit op slot…</h2>
 <p class="vault-copy">De sleutel voor deze kluis heb je eigenlijk al gevonden bij je allereerste opdracht. Kun jij de code kraken?</p>
 <div class="vault-art" id="vault-art"><div class="vault-topper">❄ ✦ ❄</div><div class="vault-door"><div class="vault-rim"><div class="vault-face"><div class="vault-holly">🌿</div><div class="vault-dial">✳</div><div class="vault-handle"></div><div class="vault-label">SANTA’S SECRET</div></div></div></div><div class="vault-feet"><i></i><i></i></div></div>
-<div class="vault-clue"><strong>🔎 De codehint</strong><br>Neem het antwoord van je eerste raadsel. Zet elke letter om naar zijn plaats in het alfabet.</div>
+<div class="vault-clue"><strong>🕵️ Ontcijfer het bericht</strong><br>Een geheim bericht beschermt de kluis:<br><strong class="cipher-text">WZHH&nbsp; YLMI&nbsp; HHQ&nbsp; WZHH</strong><br>Elke letter is 3 plaatsen vooruitgeschoven in het alfabet. Schuif ze 3 plaatsen terug om het bericht te lezen. Zet daarna de woorden om naar cijfers.</div>
 <form class="vault-form" id="vault-form"><label for="vault-code">Vul de 4-cijferige code in</label><input id="vault-code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" aria-label="Viercijferige kluiscode"><button class="restart" type="submit">Open de kluis 🎁</button></form>
 <p class="vault-feedback" id="vault-feedback" aria-live="polite">Neem rustig de tijd, Sam. ❤️</p>
 <div class="vault-reveal" id="vault-reveal" hidden><div class="reveal-confetti">🎄 ✨ ❄️ 🎁 ✨ 🎄</div><div class="reveal-title">De kluis is open!</div><div class="reveal-message">KIJK IN JE MAILBOX ❤️</div><p>Je kerstverrassing wacht op je…</p></div>
@@ -310,7 +322,7 @@ board.addEventListener('pointermove',e=>{if(!dragging||start===null)return;const
 function onUp(e){if(!dragging)return;dragging=false;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.cell');const p=el?path(start,+el.dataset.i):null;if(p){if(p.length>1)suppressClick=true;check(p)}else clearSelection();start=null}
 function onTap(e){if(dragging)return;if(suppressClick){suppressClick=false;return}const i=+e.currentTarget.dataset.i;if(tapStart===null){tapStart=i;showSelection([i]);return}const p=path(tapStart,i);tapStart=null;if(p)check(p);else showSelection([i])}
 function check(p){const seq=p.map(i=>letters[i]).join('');let match=null;for(const [w,cells] of Object.entries(wordCells)){if(found.has(w))continue;if(seq===w||seq===w.split('').reverse().join('')){if(p.length===cells.length)match=w;}}if(match){found.add(match);const cells=wordCells[match];cells.forEach(i=>board.children[i].classList.add('found'));}clearSelection();tapStart=null;update()}
-function update(){document.getElementById('count').textContent=found.size+' / 8';document.getElementById('bar').style.width=(found.size/8*100)+'%';wordsEl.querySelectorAll('.word').forEach(el=>{el.classList.toggle('done',found.has(el.textContent))});if(found.size===8){secretCells.forEach(([r,c])=>board.children[key(r,c)].classList.add('secret'));document.getElementById('finish').classList.add('show');}}
+function update(){document.getElementById('count').textContent=found.size+' / 8';document.getElementById('bar').style.width=(found.size/8*100)+'%';wordsEl.querySelectorAll('.word').forEach(el=>{el.classList.toggle('done',found.has(el.textContent))});if(found.size===8){document.getElementById('finish').classList.add('show');setTimeout(()=>{document.getElementById('word-search').hidden=true;document.getElementById('christmas-vault').hidden=false;document.getElementById('christmas-vault').scrollIntoView({behavior:'smooth',block:'start'});},850);}}
 document.getElementById('restart').addEventListener('click',()=>{found.clear();tapStart=null;document.getElementById('finish').classList.remove('show');render()});
 render();
 document.getElementById('riddle-form').addEventListener('submit',e=>{
@@ -327,11 +339,6 @@ document.getElementById('riddle-form').addEventListener('submit',e=>{
   feedback.className='riddle-feedback error';
   document.getElementById('riddle-answer').focus();
  }
-});
-document.getElementById('to-vault').addEventListener('click',()=>{
- document.getElementById('word-search').hidden=true;
- document.getElementById('christmas-vault').hidden=false;
- document.getElementById('christmas-vault').scrollIntoView({behavior:'smooth',block:'center'});
 });
 document.getElementById('vault-form').addEventListener('submit',e=>{
  e.preventDefault();
