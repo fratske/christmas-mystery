@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102a22">
-<title>Christmas Mystery 🎄</title>
+<title>Sam’s Christmas Mystery 🎄</title>
 <style>
 :root{--forest:#102a22;--forest2:#173b2e;--cream:#f8f2e7;--gold:#e4bd70;--red:#a83d3d;--ink:#21352b;--muted:#758477}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#315744 0,#173b2e 42%,#0d211b 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;padding:24px 14px 48px;overflow-x:hidden}
-body:before{content:"✦  ❄  ✧      ❄        ✦       ❄";position:fixed;inset:0 0 auto;text-align:center;letter-spacing:24px;color:#ffffff17;font-size:30px;pointer-events:none;white-space:nowrap}
-.wrap{max-width:760px;margin:auto;position:relative}.top{text-align:center;margin:10px 0 24px}.eyebrow{font:700 11px/1.4 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(38px,8vw,64px);font-weight:normal;line-height:1;margin:13px 0 10px;text-shadow:0 3px 22px #0005}.sub{color:#d7e0d4;font:15px/1.6 Arial,sans-serif;max-width:500px;margin:auto}.ornament{color:var(--gold);font-size:18px;letter-spacing:9px;margin:17px 0}
+body:before{content:"✦  ❄  ✧      ❄        ✦       ❄";position:fixed;inset:0 0 auto;text-align:center;letter-spacing:24px;color:#ffffff17;font-size:30px;pointer-events:none;white-space:nowrap}\n.snowfall{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}.flake{position:absolute;top:-30px;color:#fff9;font-size:13px;animation:fall linear infinite;text-shadow:0 0 8px #fff8}.flake:nth-child(3n){font-size:19px;color:#e4bd70aa}.flake:nth-child(4n){font-size:9px;animation-delay:-4s}.flake:nth-child(5n){animation-delay:-8s}@keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(300deg)}}
+.wrap{max-width:760px;margin:auto;position:relative;z-index:1}.top{text-align:center;margin:10px 0 24px}.sam-tag{display:inline-block;margin-top:8px;padding:7px 15px;border:1px solid #e4bd7080;border-radius:99px;color:#f0d79f;font:700 10px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;background:#ffffff0b}.garland{font-size:20px;letter-spacing:5px;color:#d9bd7a;text-shadow:0 2px 8px #0005;margin:8px 0 0}.eyebrow{font:700 11px/1.4 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(38px,8vw,64px);font-weight:normal;line-height:1;margin:13px 0 10px;text-shadow:0 3px 22px #0005}.sub{color:#d7e0d4;font:15px/1.6 Arial,sans-serif;max-width:500px;margin:auto}.ornament{color:var(--gold);font-size:18px;letter-spacing:9px;margin:17px 0}
 .panel{background:linear-gradient(145deg,#fffaf0 0%,#f0e7d6 100%);color:var(--ink);border:1px solid #e6d3ac;border-radius:22px;padding:clamp(16px,4vw,28px);box-shadow:0 20px 70px #0004}
 .intro{text-align:center;font:14px/1.6 Arial,sans-serif;color:#506253;margin:0 0 18px}.progress-head{display:flex;justify-content:space-between;align-items:center;font:700 11px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#627365;margin-bottom:8px}.progress{height:7px;background:#d9dfd4;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#a83d3d,#d5a74e);transition:width .3s;border-radius:99px}
 .board-wrap{margin:22px auto 18px;max-width:520px}.board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;touch-action:none;user-select:none}.cell{aspect-ratio:1;border:1px solid #d6d4c7;background:#fffdf8;border-radius:9px;display:grid;place-items:center;font:700 clamp(15px,3.8vw,23px) Arial,sans-serif;color:#244333;cursor:pointer;transition:background .12s,border .12s,transform .12s;padding:0}.cell:focus-visible{outline:3px solid #b98c42;outline-offset:2px}.cell.selected{background:#e8c879;border-color:#b78a3e;transform:scale(.96)}.cell.found{background:#dce8d9;border-color:#a8c0a5;color:#2d5a3d}.cell.secret{background:#f4dfad;border:2px solid #b98c42;color:#8a4c26;animation:glow 1.8s infinite alternate}.cell.secret:nth-child(odd){animation-delay:.4s}
@@ -36,9 +36,9 @@ body:before{content:"✦  ❄  ✧      ❄        ✦       ❄";position:fixed
 <div class="word-area"><div class="word-title">Zoek deze woorden</div><div class="words" id="words"></div></div>
 <p class="hint">Tip: sleep over de letters om een woord te selecteren. Op je gsm kun je ook op de eerste en laatste letter tikken.</p>
 <div class="finish" id="finish">
-<div class="small">Je hebt alle kerstwoorden gevonden</div>
+<div class="small">Goed gedaan, Sam! Alle kerstwoorden gevonden</div>
 <div class="message">KIJK IN MAILBOX</div>
-<p>Er wacht nog een klein kerstverrassingetje op je. ❤️</p>
+<p>Goed gedaan, Sam! Er wacht nog een klein kerstverrassingetje op je. ❤️🎁</p>
 <button class="restart" id="restart">Speel opnieuw</button>
 </div>
 </section>
