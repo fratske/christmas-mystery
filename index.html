@@ -128,6 +128,21 @@ h1{font-size:clamp(48px,10vw,76px);font-weight:700;letter-spacing:0;line-height:
 .ornament{margin:13px 0 15px}
 @media(max-width:420px){.icon-garland{gap:7px;margin-top:12px}.icon-garland span{border-radius:10px}}
 
+
+/* Geen goud: uitsluitend klassiek kerstgroen, rood en sneeuw-wit */
+:root{--gold:#fff7ee}
+.eyebrow,.ornament,.snow{color:#fff7ee}
+.ornament{text-shadow:0 2px 0 #b8323c}
+.panel{border-color:#f0d9d4}
+.panel:before{background:repeating-linear-gradient(90deg,#c83b45 0 22px,#fff7ee 22px 44px,#2c8a5d 44px 66px)}
+.bar{background:linear-gradient(90deg,#b92f3d 0%,#e35a60 50%,#2c8a5d 100%)}
+.cell.selected{background:#f8d9d7;border-color:#c83b45;box-shadow:0 0 0 2px #c83b4533}
+.cell.secret{background:#fff0e8;border:2px solid #c83b45;color:#a52d3a;box-shadow:0 0 12px #c83b4533}
+.message{text-shadow:0 2px 0 #f3dfdf}
+.icon-garland span{background:#c43c46;border-color:#fff7ee;box-shadow:0 3px 0 #8e2933}
+.icon-garland span:nth-child(even){background:#2c8a5d;color:#fff}
+.sam-tag{border-color:#ffffff80;color:#fff7ee;background:#ffffff12}
+
 </style>
 </head>
 <body>
