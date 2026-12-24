@@ -68,7 +68,7 @@ const wordData={
 };
 const secretCells=[[0,2],[1,3],[1,5],[6,2],[6,4],[7,2],[7,4],[7,6],[8,0],[8,2],[8,3],[8,4],[8,6]];
 const board=document.getElementById('board'),wordsEl=document.getElementById('words');
-const found=new Set();let start=null,dragging=false,selected=[],tapStart=null;
+const found=new Set();let start=null,dragging=false,selected=[],tapStart=null,suppressClick=false;
 const key=(r,c)=>r*7+c;
 const wordCells={};
 Object.entries(wordData).forEach(([w,coords])=>wordCells[w]=coords.map(([r,c])=>key(r,c)));
@@ -80,10 +80,11 @@ function coords(i){return [Math.floor(i/7),i%7]}
 function path(a,b){const [r1,c1]=coords(a),[r2,c2]=coords(b),dr=r2-r1,dc=c2-c1;if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc)))return null;const n=Math.max(Math.abs(dr),Math.abs(dc));if(n===0)return[a];const sr=Math.sign(dr),sc=Math.sign(dc),out=[];for(let j=0;j<=n;j++)out.push(key(r1+sr*j,c1+sc*j));return out}
 function clearSelection(){document.querySelectorAll('.cell.selected').forEach(x=>x.classList.remove('selected'));selected=[]}
 function showSelection(p){clearSelection();selected=p||[];selected.forEach(i=>board.children[i].classList.add('selected'))}
-function onDown(e){if(e.button!==undefined&&e.button!==0)return;const i=+e.currentTarget.dataset.i;start=i;dragging=true;try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}showSelection([i])}
+function onDown(e){if(e.button!==undefined&&e.button!==0)return;const i=+e.currentTarget.dataset.i;start=i;dragging=true;showSelection([i])}
 function onEnter(e){if(!dragging||start===null)return;const p=path(start,+e.currentTarget.dataset.i);if(p)showSelection(p)}
-function onUp(e){if(!dragging)return;dragging=false;const p=path(start,+e.currentTarget.dataset.i);if(p)check(p);else clearSelection();start=null}
-function onTap(e){if(dragging)return;const i=+e.currentTarget.dataset.i;if(tapStart===null){tapStart=i;showSelection([i]);return}const p=path(tapStart,i);tapStart=null;if(p)check(p);else showSelection([i])}
+board.addEventListener('pointermove',e=>{if(!dragging||start===null)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.cell');if(!el)return;const p=path(start,+el.dataset.i);if(p)showSelection(p)});
+function onUp(e){if(!dragging)return;dragging=false;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.cell');const p=el?path(start,+el.dataset.i):null;if(p){if(p.length>1)suppressClick=true;check(p)}else clearSelection();start=null}
+function onTap(e){if(dragging)return;if(suppressClick){suppressClick=false;return}const i=+e.currentTarget.dataset.i;if(tapStart===null){tapStart=i;showSelection([i]);return}const p=path(tapStart,i);tapStart=null;if(p)check(p);else showSelection([i])}
 function check(p){const seq=p.map(i=>letters[i]).join('');let match=null;for(const [w,cells] of Object.entries(wordCells)){if(found.has(w))continue;if(seq===w||seq===w.split('').reverse().join('')){if(p.length===cells.length)match=w;}}if(match){found.add(match);const cells=wordCells[match];cells.forEach(i=>board.children[i].classList.add('found'));}clearSelection();tapStart=null;update()}
 function update(){document.getElementById('count').textContent=found.size+' / 8';document.getElementById('bar').style.width=(found.size/8*100)+'%';wordsEl.querySelectorAll('.word').forEach(el=>{el.classList.toggle('done',found.has(el.textContent))});if(found.size===8){secretCells.forEach(([r,c])=>board.children[key(r,c)].classList.add('secret'));document.getElementById('finish').classList.add('show');}}
 document.getElementById('restart').addEventListener('click',()=>{found.clear();tapStart=null;document.getElementById('finish').classList.remove('show');render()});
