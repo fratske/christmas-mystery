@@ -77,6 +77,43 @@ h1{font-family:"Trebuchet MS",Arial,sans-serif;font-weight:900;text-transform:up
 .snow{color:#ffe45c}
 @media(max-width:420px){.cell{box-shadow:1px 1px 0 #b6b9c9}.panel{box-shadow:4px 4px 0 #090b2c,0 0 0 2px #ffe45c}}
 
+
+/* Moderne, warme en speelse kerststijl */
+:root{--forest:#123d30;--forest2:#1d6547;--cream:#fff8ed;--gold:#f2c65d;--red:#c83b45;--ink:#254235}
+body{background:radial-gradient(ellipse at 50% 0%,#2c7654 0%,#174b38 48%,#103326 100%);font-family: "Trebuchet MS",Arial,sans-serif}
+body:before{content:"✦  ❄  ✦  ❄  ✦  ❄  ✦";color:#fff3d51c;letter-spacing:20px}
+.top{margin:8px 0 25px}
+.eyebrow{color:#ffdc80;letter-spacing:3px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;text-transform:none;letter-spacing:-1.5px;color:#fff7e8;text-shadow:0 3px 0 #9c2e38,0 5px 16px #071f18aa}
+.ornament{color:#f4c95f;text-shadow:0 2px 0 #9d3038;letter-spacing:10px}
+.sub{color:#f0f5e9;font-size:15px}
+.panel{background:#fff8ed;color:#254235;border:2px solid #f0d7aa;border-radius:20px;box-shadow:0 14px 38px #061d1655}
+.panel:before{height:7px;left:18px;right:18px;border-radius:0 0 7px 7px;background:repeating-linear-gradient(90deg,#c83b45 0 22px,#f2c65d 22px 44px,#2c8a5d 44px 66px)}
+.intro{color:#496354}
+.progress-head{color:#536e5d}
+.progress{height:9px;border-radius:20px;background:#e8e5d8}
+.bar{border-radius:20px;background:linear-gradient(90deg,#c83b45 0%,#df7652 48%,#e9bd4e 100%)}
+.board{gap:5px}
+.cell{border:1.5px solid #d8ddcf;border-radius:10px;background:#fffefa;color:#244a37;box-shadow:0 2px 0 #e4e0d4;font-family:"Trebuchet MS",Arial,sans-serif;font-weight:800;transition:background .15s,border .15s,transform .15s,box-shadow .15s}
+.cell.selected{background:#ffe39a;border-color:#d49b37;box-shadow:0 0 0 2px #f4c65d66;transform:scale(.96)}
+.cell.found{background:#d9efdf;border-color:#75b68a;color:#21623e;box-shadow:0 2px 0 #b9d8c0}
+.cell.secret{background:#ffe4a0;border:2px solid #dca33d;color:#a33b37;box-shadow:0 0 12px #f0c45a88;animation:glow 1.8s ease-in-out infinite alternate}
+@keyframes glow{from{filter:brightness(1)}to{filter:brightness(1.08)}}
+.word-area{border-top:1px solid #e8dfce}
+.word-title{color:#758a72;letter-spacing:1.8px}
+.word{border:1px solid #d9dfd1;border-radius:99px;background:#fffefa;color:#315d43;box-shadow:0 2px 0 #e5e3d9;font-family:"Trebuchet MS",Arial,sans-serif}
+.word.done{background:#e0f0e2;border-color:#a9d0ad;color:#568362}
+.hint{color:#788878}
+.finish{border-top:1px solid #e8dfce}
+.finish .small{color:#b43c43;letter-spacing:2px}
+.message{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:1px;color:#bd3542;text-shadow:0 2px 0 #f3dfb8}
+.finish p{color:#526b58}
+.restart{border:0;border-radius:99px;background:#c43c46;box-shadow:0 4px 0 #8e2933;color:#fffaf0;font-family:"Trebuchet MS",Arial,sans-serif;font-weight:800;letter-spacing:.5px;text-transform:none;padding:12px 23px}
+.restart:active{transform:translateY(2px);box-shadow:0 2px 0 #8e2933}
+.footer{color:#e8ead9;font-family:"Trebuchet MS",Arial,sans-serif;font-weight:700;letter-spacing:1.5px;text-shadow:none}
+.snow{color:#f5cf68}
+@media(max-width:420px){.cell{border-radius:8px}.panel{box-shadow:0 10px 28px #061d1655}}
+
 </style>
 </head>
 <body>
